@@ -1,0 +1,67 @@
+<div class="container mt-4">
+  <button class="btn btn-outline-secondary mb-3" (click)="goBack()">← Volver</button>
+
+  @if (loading()) {
+  <div class="text-center py-4">
+    <div class="spinner-border text-primary"></div>
+  </div>
+  }
+
+  @if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (!loading() && order()) {
+  <div class="card">
+    <div class="card-header">
+      <h4 class="mb-0">Pedido #{{ order()!.orderNumber }}</h4>
+    </div>
+    <div class="card-body">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <p><strong>Cliente:</strong> {{ order()!.clientName }} {{ order()!.clientSurname }}</p>
+          <p><strong>Fecha:</strong> {{ order()!.date | date:'dd/MM/yyyy HH:mm' }}</p>
+          <p><strong>Estado:</strong> {{ statusLabel(order()!.status) }}</p>
+          <p><strong>Tipo de entrega:</strong> {{ order()!.deliveryType }}</p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Dirección:</strong> {{ order()!.address.street }} {{ order()!.address.doorNumber }}, Apto {{ order()!.address.apartment }}</p>
+          <p><strong>Subtotal:</strong> ${{ order()!.subtotal | number:'1.2-2' }}</p>
+          <p><strong>Costo envío:</strong> ${{ order()!.shippingCost | number:'1.2-2' }}</p>
+          <p><strong>Total:</strong> ${{ order()!.total | number:'1.2-2' }}</p>
+        </div>
+      </div>
+
+      <h5>Productos</h5>
+      @if (order()!.products.length === 0) {
+      <p class="text-muted">No hay datos</p>
+      } @else {
+      <table class="table table-sm table-bordered">
+        <thead class="table-light">
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Promoción</th>
+            <th>Descuento</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of order()!.products; track p.productName) {
+          <tr>
+            <td>{{ p.productName }}</td>
+            <td>{{ p.quantity }}</td>
+            <td>${{ p.price | number:'1.2-2' }}</td>
+            <td>{{ p.promotionApplied ?? 'Sin promoción' }}</td>
+            <td>{{ p.discountPercentage ? p.discountPercentage + '%' : '-' }}</td>
+            <td>${{ (p.price * p.quantity * (1 - (p.discountPercentage ?? 0) / 100)) | number:'1.2-2' }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+      }
+    </div>
+  </div>
+  }
+</div>

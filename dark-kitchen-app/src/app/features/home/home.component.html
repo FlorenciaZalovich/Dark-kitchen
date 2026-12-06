@@ -1,0 +1,135 @@
+<div class="container mt-5">
+  <h1 class="mb-4">Bienvenido a Dark Kitchen</h1>
+
+  @if (authService.userRole() === 'Client') {
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Productos</h5>
+          <p class="card-text">Consultá los productos disponibles.</p>
+          <button class="btn btn-primary" (click)="navigate('/products')">Ver productos</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Promociones</h5>
+          <p class="card-text">Consultá las promociones vigentes.</p>
+          <button class="btn btn-primary" (click)="navigate('/promotions')">Ver promociones</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Mis pedidos</h5>
+          <p class="card-text">Realizá y consultá tus pedidos.</p>
+          <button class="btn btn-primary" (click)="navigate('/orders')">Ver pedidos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (authService.userRole() === 'Dispatcher') {
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Pedidos</h5>
+          <p class="card-text">Consultá y gestioná los pedidos pendientes.</p>
+          <button class="btn btn-primary" (click)="navigate('/orders')">Ver pedidos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (authService.userRole() === 'Admin') {
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Productos</h5>
+          <p class="card-text">Gestioná los productos del sistema.</p>
+          <button class="btn btn-primary" (click)="navigate('/products')">Ver productos</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Promociones</h5>
+          <p class="card-text">Gestioná las promociones.</p>
+          <button class="btn btn-primary" (click)="navigate('/promotions')">Ver promociones</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Pedidos</h5>
+          <p class="card-text">Consultá y gestioná los pedidos.</p>
+          <button class="btn btn-primary" (click)="navigate('/orders')">Ver pedidos</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Usuarios</h5>
+          <p class="card-text">Gestioná los usuarios del sistema.</p>
+          <button class="btn btn-primary" (click)="navigate('/users')">Ver usuarios</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Tipos de envío</h5>
+          <p class="card-text">Gestioná los tipos de envío.</p>
+          <button class="btn btn-primary" (click)="navigate('/delivery-types')">Ver tipos</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Auditoría</h5>
+          <p class="card-text">Consultá los registros de auditoría.</p>
+          <button class="btn btn-primary" (click)="navigate('/audit-logs')">Ver auditoría</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Importar productos</h5>
+          <p class="card-text">Importá productos desde archivos externos.</p>
+          <button class="btn btn-primary" (click)="navigate('/importers')">Importar</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Top productos</h5>
+          <p class="card-text">Consultá los 5 productos más solicitados.</p>
+          <button class="btn btn-primary" (click)="navigate('/top-products')">Ver top</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Reporte de ventas</h5>
+          <p class="card-text">Consultá el reporte agrupado de ventas.</p>
+          <button class="btn btn-primary" (click)="navigate('/sales-report')">Ver reporte</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>

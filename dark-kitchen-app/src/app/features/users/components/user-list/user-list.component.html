@@ -1,0 +1,77 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Usuarios</h2>
+    <button class="btn btn-primary" (click)="new()">Nuevo usuario</button>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="row g-2">
+        <div class="col-md-5">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control" [(ngModel)]="nameFilter" placeholder="Buscar por nombre">
+        </div>
+        <div class="col-md-5">
+          <label class="form-label">Apellido</label>
+          <input type="text" class="form-control" [(ngModel)]="surnameFilter" placeholder="Buscar por apellido">
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button class="btn btn-secondary w-100" (click)="search()">Buscar</button>
+        </div>
+      </div>
+      <small class="text-muted mt-2 d-block">Dejá ambos campos vacíos y clickeá Buscar para ver todos los usuarios.</small>
+    </div>
+  </div>
+
+  @if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+  <div class="text-center py-4">
+    <div class="spinner-border text-primary"></div>
+  </div>
+  }
+
+  @if (!loading()) {
+  @if (users().length === 0) {
+  <p class="text-muted">No hay datos</p>
+  } @else {
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Email</th>
+          <th>Teléfono</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.id) {
+        <tr>
+          <td>{{ user.name }}</td>
+          <td>{{ user.surname }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone }}</td>
+          <td>{{ translateRole(user.role) }}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary me-1"
+                    (click)="edit(user.id)">
+              Editar
+            </button>
+            <button class="btn btn-sm btn-outline-danger"
+                    (click)="delete(user.id)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+  }
+</div>

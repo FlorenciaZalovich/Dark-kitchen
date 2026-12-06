@@ -1,0 +1,48 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Tipos de envío</h2>
+    <button class="btn btn-primary" (click)="new()">Nuevo tipo de envío</button>
+  </div>
+
+  @if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+  <div class="text-center py-4">
+    <div class="spinner-border text-primary"></div>
+  </div>
+  }
+
+  @if (!loading()) {
+  @if (deliveryTypes().length === 0) {
+  <p class="text-muted">No hay datos</p>
+  } @else {
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Nombre</th>
+          <th>Costo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (dt of deliveryTypes(); track dt.id) {
+        <tr>
+          <td>{{ dt.name }}</td>
+          <td>${{ dt.cost | number:'1.2-2' }}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary"
+                    (click)="edit(dt.id)">
+              Editar
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+  }
+</div>

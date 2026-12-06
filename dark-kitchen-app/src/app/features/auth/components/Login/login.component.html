@@ -1,0 +1,45 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title text-center mb-4">Iniciar sesión</h3>
+
+          @if (errorMessage) {
+          <div class="alert alert-danger">{{ errorMessage }}</div>
+          }
+
+          <form (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email"
+                     class="form-control"
+                     [(ngModel)]="loginRequest.email"
+                     name="email"
+                     required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <input type="password"
+                     class="form-control"
+                     [(ngModel)]="loginRequest.password"
+                     name="password"
+                     required />
+            </div>
+            <button type="submit" class="btn btn-primary w-100" [disabled]="loading">
+              @if (loading) {
+              <span class="spinner-border spinner-border-sm me-1"></span>
+              }
+              Ingresar
+            </button>
+          </form>
+
+          <div class="text-center mt-3">
+            <span>¿No tenés cuenta? </span>
+            <a [routerLink]="['/register']">Registrate</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

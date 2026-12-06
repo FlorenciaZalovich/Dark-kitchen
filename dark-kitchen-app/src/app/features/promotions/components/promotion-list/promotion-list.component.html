@@ -1,0 +1,73 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Promociones</h2>
+    @if (authService.userRole() === 'Admin') {
+    <a class="btn btn-primary" [routerLink]="['/promotions/new']">Nueva promoción</a>
+    }
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-4">
+      <label class="form-label">Fecha</label>
+      <input type="date" class="form-control" [(ngModel)]="filterDate" (change)="loadPromotions()">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Línea comercial</label>
+      <select class="form-select" [(ngModel)]="filterCommercialLine" (change)="loadPromotions()">
+        <option value="">Todas las líneas</option>
+        <option value="MinutasClasicas">Minutas clásicas</option>
+        <option value="ComboBurgers">Combo burgers</option>
+        <option value="Desayunos">Desayunos</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Producto</label>
+      <select class="form-select" [(ngModel)]="filterProductId" (change)="loadPromotions()">
+        <option [value]="0">Todos los productos</option>
+        @for (p of products; track p.id) {
+        <option [value]="p.id">{{ p.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (promotions.length === 0) {
+  <p class="text-muted">No hay datos.</p>
+  } @else {
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Descuento</th>
+        <th>Desde</th>
+        <th>Hasta</th>
+        <th>Productos</th>
+        @if (authService.userRole() === 'Admin') {
+        <th>Acciones</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (promotion of promotions; track promotion.id) {
+      <tr>
+        <td>{{ promotion.name }}</td>
+        <td>{{ promotion.discountPercentage }}%</td>
+        <td>{{ promotion.dateFrom | date:'dd/MM/yyyy' }}</td>
+        <td>{{ promotion.dateTo | date:'dd/MM/yyyy' }}</td>
+        <td>
+          @for (product of promotion.products; track product.id) {
+          <span class="badge bg-secondary me-1">{{ product.name }}</span>
+          }
+        </td>
+        @if (authService.userRole() === 'Admin') {
+        <td>
+          <a class="btn btn-sm btn-warning me-2" [routerLink]="['/promotions', promotion.id, 'edit']">Editar</a>
+          <button class="btn btn-sm btn-danger" (click)="delete(promotion.id)">Eliminar</button>
+        </td>
+        }
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+</div>

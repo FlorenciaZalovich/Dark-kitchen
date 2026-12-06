@@ -1,0 +1,72 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title text-center mb-4">Registrarse</h3>
+
+          @if (errorMessage) {
+          <div class="alert alert-danger">{{ errorMessage }}</div>
+          }
+
+          <form (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text"
+                     class="form-control"
+                     [(ngModel)]="registerRequest.name"
+                     name="name"
+                     required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Apellido</label>
+              <input type="text"
+                     class="form-control"
+                     [(ngModel)]="registerRequest.surname"
+                     name="surname"
+                     required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email"
+                     class="form-control"
+                     [(ngModel)]="registerRequest.email"
+                     name="email"
+                     required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <input type="password"
+                     class="form-control"
+                     [(ngModel)]="registerRequest.password"
+                     name="password"
+                     required />
+              <small class="text-muted">
+                Entre 15 y 25 caracteres. Debe incluir mayúscula, minúscula, número y símbolo. Sin secuencias numéricas.
+              </small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Teléfono <span class="text-muted">(Uruguay: +598)</span></label>
+              <input type="text"
+                     class="form-control"
+                     [(ngModel)]="registerRequest.phone"
+                     name="phone"
+                     required />
+            </div>
+            <button type="submit" class="btn btn-primary w-100" [disabled]="loading">
+              @if (loading) {
+              <span class="spinner-border spinner-border-sm me-1"></span>
+              }
+              Registrarse
+            </button>
+          </form>
+
+          <div class="text-center mt-3">
+            <span>¿Ya tenés cuenta? </span>
+            <a [routerLink]="['/login']">Iniciá sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

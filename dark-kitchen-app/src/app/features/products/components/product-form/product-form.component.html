@@ -1,0 +1,94 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title mb-4">{{ isEdit ? 'Editar producto' : 'Nuevo producto' }}</h3>
+
+        @if (errorMessage) {
+        <div class="alert alert-danger">{{ errorMessage }}</div>
+        }
+
+        <form (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <label class="form-label">Código</label>
+            <input type="text" class="form-control" [(ngModel)]="product.code" name="code" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-control" [(ngModel)]="product.name" name="name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-control" [(ngModel)]="product.description" name="description" rows="3" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Precio</label>
+            <input type="number" class="form-control" [(ngModel)]="product.price" name="price" min="1" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Línea comercial</label>
+            <select class="form-select" [(ngModel)]="product.commercialLine" name="commercialLine" required>
+              <option value="">Seleccioná una opción</option>
+              @for (line of commercialLines; track $index) {
+              <option [value]="line">{{ line }}</option>
+              }
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Categoría</label>
+            <select class="form-select" [(ngModel)]="product.category" name="category" required>
+              <option value="">Seleccioná una opción</option>
+              @for (cat of categories; track $index) {
+              <option [value]="cat">{{ cat }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Fotos (JPG, máximo 500KB) — Mínimo 1, máximo 3</label>
+            @for (photo of product.photos; track $index) {
+            <div class="mb-2">
+              <div class="d-flex gap-2 align-items-center mb-1">
+                <input type="text" class="form-control"
+                       [(ngModel)]="product.photos[$index]"
+                       [name]="'photo' + $index"
+                       placeholder="https://ejemplo.com/imagen.jpg">
+                @if (product.photos[$index]) {
+                <img [src]="product.photos[$index]" width="50" height="50" style="object-fit:cover">
+                }
+                @if (product.photos.length > 1) {
+                <button type="button" class="btn btn-sm btn-outline-danger" (click)="removePhoto($index)">✕</button>
+                }
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="file" accept=".jpg,.jpeg"
+                       class="form-control form-control-sm"
+                       (change)="onFileSelected($event, $index)"
+                       [name]="'file' + $index">
+                @if (uploadingIndex === $index) {
+                <span class="spinner-border spinner-border-sm text-primary"></span>
+                }
+              </div>
+            </div>
+            }
+            @if (product.photos.length < 3) {
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-1" (click)="addPhoto()">
+              + Agregar foto
+            </button>
+            }
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" [(ngModel)]="product.isActive" name="isActive" id="isActive">
+            <label class="form-check-label" for="isActive">Activo</label>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary" [disabled]="uploadingIndex !== null">{{ isEdit ? 'Guardar cambios' : 'Crear producto' }}</button>
+            <a class="btn btn-secondary" [routerLink]="['/products']">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

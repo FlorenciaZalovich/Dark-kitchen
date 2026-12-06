@@ -1,0 +1,193 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Pedidos</h2>
+    @if (isClient) {
+    <button class="btn btn-primary" (click)="newOrder()">Nuevo pedido</button>
+    }
+  </div>
+
+  @if (isClient) {
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label">Fecha desde</label>
+          <input type="date" class="form-control" [(ngModel)]="dateFrom">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Fecha hasta</label>
+          <input type="date" class="form-control" [(ngModel)]="dateTo">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Estado</label>
+          <select class="form-select" [(ngModel)]="statusFilter">
+            <option value="">Todos</option>
+            @for (s of statusOptions; track s) {
+            <option [value]="s">{{ statusLabel(s) }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="d-flex gap-2 mt-3">
+        <button class="btn btn-secondary" (click)="loadMyOrders()">Filtrar</button>
+        <button class="btn btn-outline-secondary" (click)="clearAndLoad()">Ver todos</button>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (isDispatcher || isAdmin) {
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="row g-2">
+        <div class="col-md-3">
+          <label class="form-label">Fecha desde *</label>
+          <input type="date" class="form-control" [(ngModel)]="dateFrom">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Fecha hasta *</label>
+          <input type="date" class="form-control" [(ngModel)]="dateTo">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Estado</label>
+          <select class="form-select" [(ngModel)]="statusFilter">
+            <option value="">Todos</option>
+            @for (s of statusOptions; track s) {
+            <option [value]="s">{{ statusLabel(s) }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Dirección</label>
+          <input type="text" class="form-control" [(ngModel)]="addressFilter">
+        </div>
+      </div>
+      <button class="btn btn-primary mt-3" (click)="search()">Buscar</button>
+    </div>
+  </div>
+  }
+
+  @if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+  <div class="text-center py-4">
+    <div class="spinner-border text-primary"></div>
+  </div>
+  }
+
+  @if (!loading()) {
+  @if (orders().length === 0) {
+    @if (isAdmin || isDispatcher) {
+    <p class="text-muted">Ingresá fechas para buscar pedidos.</p>
+    } @else {
+    <p class="text-muted">No hay datos.</p>
+    }
+  } @else {
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Número de pedido</th>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th>Total</th>
+          <th>Cantidad productos</th>
+          @if (!isClient) {
+          <th>Acciones</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders(); track order.orderNumber) {
+        <tr>
+          <td>{{ order.orderNumber }}</td>
+          <td>{{ order.clientName }}</td>
+          <td>{{ order.date | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            <span class="badge {{ badgeClass(order.status) }}">
+              {{ statusLabel(order.status) }}
+            </span>
+          </td>
+          <td>${{ order.total | number:'1.2-2' }}</td>
+          <td>
+            @if (order.products && order.products.length > 0) {
+            <small class="text-muted d-block mb-1">{{ order.products.length }} producto/s</small>
+            @for (p of order.products; track $index) {
+            <span class="badge bg-secondary me-1">{{ getProductName(p) }} x{{ p.quantity }}</span>
+            }
+            } @else if (order.productCount) {
+            <span class="text-muted">{{ order.productCount }} producto/s</span>
+            } @else {
+            <span class="text-muted">-</span>
+            }
+          </td>          @if (!isClient) {
+          <td>
+            <button class="btn btn-sm btn-outline-secondary me-1"
+                    (click)="viewDetail(order.id)">
+              Ver
+            </button>
+            @if (isDispatcher && order.status === OrderStatus.Pending) {
+            <button class="btn btn-sm btn-warning me-1"
+                    (click)="updateStatus(order.id, 'delay')">
+              Demorar
+            </button>
+            <button class="btn btn-sm btn-success"
+                    (click)="updateStatus(order.id, 'prepare')">
+              Preparar
+            </button>
+            }
+            @if (isDispatcher && order.status === OrderStatus.Delayed) {
+            <button class="btn btn-sm btn-success"
+                    (click)="updateStatus(order.id, 'prepare')">
+              Preparar
+            </button>
+            }
+            @if (isDispatcher && order.status === OrderStatus.Prepared) {
+            <button class="btn btn-sm btn-primary"
+                    (click)="updateStatus(order.id, 'on-the-way')">
+              En camino
+            </button>
+            }
+            @if (isDispatcher && order.status === OrderStatus.OnTheWay) {
+            <button class="btn btn-sm btn-success me-1"
+                    (click)="updateStatus(order.id, 'deliver')">
+              Entregado
+            </button>
+            <button class="btn btn-sm btn-secondary"
+                    (click)="updateStatus(order.id, 'not-delivered')">
+              No entregado
+            </button>
+            }
+            @if (isAdmin && order.status === OrderStatus.Pending) {
+            <button class="btn btn-sm btn-success me-1"
+                    (click)="updateStatus(order.id, 'prepare')">
+              Preparar
+            </button>
+            <button class="btn btn-sm btn-danger"
+                    (click)="updateStatus(order.id, 'cancel')">
+              Cancelar
+            </button>
+            }
+            @if (isAdmin && order.status === OrderStatus.Delayed) {
+            <button class="btn btn-sm btn-success me-1"
+                    (click)="updateStatus(order.id, 'prepare')">
+              Preparar
+            </button>
+            <button class="btn btn-sm btn-danger"
+                    (click)="updateStatus(order.id, 'cancel')">
+              Cancelar
+            </button>
+            }
+          </td>
+          }
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+  }
+</div>

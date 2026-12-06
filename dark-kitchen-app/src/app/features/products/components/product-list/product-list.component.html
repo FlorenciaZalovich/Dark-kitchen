@@ -1,0 +1,86 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Productos</h2>
+    @if (authService.userRole() === 'Admin') {
+    <a class="btn btn-primary" [routerLink]="['/products/new']">Nuevo producto</a>
+    }
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-4">
+      <input type="text" class="form-control" placeholder="Buscar por nombre..."
+             [(ngModel)]="filterName" (input)="loadProducts()">
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" [(ngModel)]="filterCommercialLine" (change)="loadProducts()">
+        <option value="">Todas las líneas</option>
+        <option value="MinutasClasicas">Minutas clásicas</option>
+        <option value="ComboBurgers">Combo burgers</option>
+        <option value="Desayunos">Desayunos</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" [(ngModel)]="filterCategory" (change)="loadProducts()">
+        <option value="">Todas las categorías</option>
+        <option value="Fritos">Fritos</option>
+        <option value="Pastas">Pastas</option>
+        <option value="Parrilla">Parrilla</option>
+      </select>
+    </div>
+  </div>
+
+  @if (products.length === 0) {
+  <p class="text-muted">No hay datos.</p>
+  } @else {
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Línea comercial</th>
+        <th>Categoría</th>
+        <th>Estado</th>
+        <th>Fotos</th>
+        @if (authService.userRole() === 'Admin') {
+        <th>Acciones</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of products; track product.id) {
+      <tr>
+        <td>{{ product.code }}</td>
+        <td>{{ product.name }}</td>
+        <td>$ {{ product.price }}</td>
+        <td>{{ product.commercialLine }}</td>
+        <td>{{ product.category }}</td>
+        <td>
+          @if (product.isActive) {
+          <span class="badge bg-success">Activo</span>
+          } @else {
+          <span class="badge bg-danger">Inactivo</span>
+          }
+        </td>
+        <td>
+          @for (photo of product.photos; track $index) {
+          @if (photo.startsWith('http')) {
+          <img [src]="photo" width="50" height="50" style="object-fit:cover; margin-right:4px">
+          }
+          }
+          @if (!hasValidPhoto(product.photos)) {
+          <span class="text-muted">Sin foto</span>
+          }
+        </td>
+        @if (authService.userRole() === 'Admin') {
+        <td>
+          <a class="btn btn-sm btn-warning me-2" [routerLink]="['/products', product.id, 'edit']">Editar</a>
+          <button class="btn btn-sm btn-danger" (click)="delete(product.id)">Eliminar</button>
+        </td>
+        }
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+</div>

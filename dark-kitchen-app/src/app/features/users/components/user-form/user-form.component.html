@@ -1,0 +1,71 @@
+<div class="container mt-4" style="max-width: 600px;">
+  <h2 class="mb-4">
+    @if (isEdit) {
+    Editar usuario
+    } @else {
+    Nuevo usuario
+    }
+  </h2>
+
+  @if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  <form (ngSubmit)="submit()">
+  <div class="mb-3">
+    <label class="form-label">Nombre *</label>
+    <input type="text" class="form-control" [(ngModel)]="request.name" name="name">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Apellido *</label>
+    <input type="text" class="form-control" [(ngModel)]="request.surname" name="surname">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Email *</label>
+    <input type="email" class="form-control" [(ngModel)]="request.email" name="email">
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-12">
+      <label class="form-label">Teléfono <span class="text-muted">(Uruguay: +598)</span></label>
+      <input type="text" class="form-control" [(ngModel)]="request.phone" name="phone">
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">
+      @if (isEdit) {
+      Contraseña (escribí la actual para mantenerla o ingresá una nueva)
+      } @else {
+      Contraseña *
+      }
+    </label>
+    <input type="password" class="form-control" [(ngModel)]="request.password" name="password">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Rol *</label>
+    <select class="form-select" [(ngModel)]="request.role" name="role">
+      @for (role of roles; track role.value) {
+      <option [value]="role.value">{{ role.label }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary" [disabled]="loading()">
+      @if (loading()) {
+      <span class="spinner-border spinner-border-sm me-1"></span>
+      }
+      @if (isEdit) {
+      Guardar cambios
+      } @else {
+      Crear
+      }
+    </button>
+    <button class="btn btn-outline-secondary" (click)="cancel()">Cancelar</button>
+  </div>
+  </form>
+</div>

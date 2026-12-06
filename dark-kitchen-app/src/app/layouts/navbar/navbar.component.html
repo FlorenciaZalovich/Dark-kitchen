@@ -1,0 +1,66 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" [routerLink]="['/home']">Dark Kitchen</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+
+        @if (authService.userRole() === 'Client') {
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/products']">Productos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/promotions']">Promociones</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/orders']">Mis pedidos</a>
+        </li>
+        }
+
+        @if (authService.userRole() === 'Admin') {
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/products']">Productos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/promotions']">Promociones</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/users']">Usuarios</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/delivery-types']">Tipos de envío</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/audit-logs']">Auditoría</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/importers']">Importar</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/orders']">Pedidos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/top-products']">Top productos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/sales-report']">Reporte ventas</a>
+        </li>
+        }
+
+        @if (authService.userRole() === 'Dispatcher') {
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/orders']">Pedidos</a>
+        </li>
+        }
+
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <button class="btn btn-outline-light" (click)="logout()">Cerrar sesión</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

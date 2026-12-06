@@ -1,0 +1,47 @@
+<div class="container mt-4" style="max-width: 600px;">
+  <h2 class="mb-1">Importar productos</h2>
+  <p class="text-muted mb-4">Seleccioná un importador y subí el archivo con los productos.</p>
+
+  @if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (success()) {
+  <div class="alert alert-success">{{ success() }}</div>
+  }
+
+  @if (loading()) {
+  <div class="text-center py-4">
+    <div class="spinner-border text-primary"></div>
+  </div>
+  }
+
+  @if (!loading()) {
+  <div class="mb-3">
+    <label class="form-label">Importador *</label>
+    @if (importers().length === 0) {
+    <p class="text-muted">No hay datos</p>
+    } @else {
+    <select class="form-select" [(ngModel)]="selectedImporter">
+      <option value="" disabled>Seleccioná un importador</option>
+      @for (imp of importers(); track imp.name) {
+      <option [value]="imp.name">{{ imp.name }}</option>
+      }
+    </select>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Archivo *</label>
+    <input type="file" class="form-control" (change)="onFileSelected($event)">
+    <small class="text-muted">Formatos soportados: JSON, XML u otros según el importador.</small>
+  </div>
+
+  <button class="btn btn-primary" (click)="import()" [disabled]="importing()">
+    @if (importing()) {
+    <span class="spinner-border spinner-border-sm me-1"></span>
+    }
+    Importar
+  </button>
+  }
+</div>
