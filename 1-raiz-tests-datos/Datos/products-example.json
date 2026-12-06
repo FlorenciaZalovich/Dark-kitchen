@@ -1,0 +1,12 @@
+﻿[
+    {
+        "code": "PROD00001",
+        "name": "Hamburguesa clasica",
+        "description": "Hamburguesa con queso cheddar y papas fritas",
+        "commercialLine": "ComboBurgers",
+        "category": "Fritos",
+        "photos": [ "foto1.jpg" ],
+        "price": 250,
+        "isActive": true
+    }
+]
