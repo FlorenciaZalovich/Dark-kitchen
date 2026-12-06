@@ -1,0 +1,22 @@
+[
+  {
+    "code": "PROD001",
+    "name": "Milanesa con papas",
+    "description": "Milanesa de ternera con papas fritas y ensalada",
+    "commercialLine": "MinutasClasicas",
+    "category": "Fritos",
+    "photos": ["https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Spaghetti.jpg/800px-Spaghetti.jpg"],
+    "price": 350,
+    "isActive": true
+  },
+  {
+    "code": "PROD002",
+    "name": "Combo hamburguesa clásica",
+    "description": "Hamburguesa con queso cheddar, papas fritas y bebida",
+    "commercialLine": "ComboBurgers",
+    "category": "Fritos",
+    "photos": ["https://upload.wikimedia.org/wikipedia/commons/6/6d/Good_Food_Display_-_NCI_Visuals_Online.jpg"],
+    "price": 420,
+    "isActive": true
+  }
+]
